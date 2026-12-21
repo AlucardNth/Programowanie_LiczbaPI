@@ -1,0 +1,14 @@
+\indexentry{benchmark@{benchmark}|hyperpage}{5}
+\indexentry{benchmark@{benchmark}!main@{main}|hyperpage}{5}
+\indexentry{main@{main}!benchmark@{benchmark}|hyperpage}{5}
+\indexentry{benchmark@{benchmark}!parse\_output@{parse\_output}|hyperpage}{5}
+\indexentry{parse\_output@{parse\_output}!benchmark@{benchmark}|hyperpage}{5}
+\indexentry{main.cpp@{main.cpp}|hyperpage}{7}
+\indexentry{main.cpp@{main.cpp}!compute\_pi\_parallel@{compute\_pi\_parallel}|hyperpage}{8}
+\indexentry{compute\_pi\_parallel@{compute\_pi\_parallel}!main.cpp@{main.cpp}|hyperpage}{8}
+\indexentry{main.cpp@{main.cpp}!integrand@{integrand}|hyperpage}{8}
+\indexentry{integrand@{integrand}!main.cpp@{main.cpp}|hyperpage}{8}
+\indexentry{main.cpp@{main.cpp}!main@{main}|hyperpage}{8}
+\indexentry{main@{main}!main.cpp@{main.cpp}|hyperpage}{8}
+\indexentry{main.cpp@{main.cpp}!parse\_unsigned@{parse\_unsigned}|hyperpage}{9}
+\indexentry{parse\_unsigned@{parse\_unsigned}!main.cpp@{main.cpp}|hyperpage}{9}

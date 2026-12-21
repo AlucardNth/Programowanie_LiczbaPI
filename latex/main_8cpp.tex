@@ -1,0 +1,136 @@
+\doxysection{main.\+cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{main.cpp@{main.cpp}}
+
+
+Wielowątkowe obliczanie przybliżonej wartości liczby PI metodą całkowania numerycznego.  
+
+
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+{\ttfamily \+\#include $<$chrono$>$}\newline
+{\ttfamily \+\#include $<$cstdlib$>$}\newline
+{\ttfamily \+\#include $<$iomanip$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$limits$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$thread$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{main_8cpp_afdb09c8502c78576f94f8816513e038d}{integrand}} (double x)
+\begin{DoxyCompactList}\small\item\em Funkcja podcałkowa f(x) = 4 / (1 + x\texorpdfstring{$^\wedge$}{\string^}2). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T$>$ }\\bool \doxymbox{\hyperlink{main_8cpp_a27190e219eb223d78680dfccb1f8046c}{parse\+\_\+unsigned}} (const std::\+string \&text, T \&result)
+\begin{DoxyCompactList}\small\item\em Bezpiecznie konwertuje ciąg znaków na liczbę całkowitą bez znaku. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{main_8cpp_a35dccdf2e3fa1dcf6d77891126fb08ca}{compute\+\_\+pi\+\_\+parallel}} (unsigned long long num\+\_\+intervals, unsigned int num\+\_\+threads)
+\begin{DoxyCompactList}\small\item\em Oblicza przybliżoną wartość liczby PI równolegle na zadanej liczbie wątków. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\+[$\,$]\+)
+\begin{DoxyCompactList}\small\item\em Główna funkcja programu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Wielowątkowe obliczanie przybliżonej wartości liczby PI metodą całkowania numerycznego. 
+
+\begin{DoxyVersion}{Version}
+1.\+1 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2026
+\end{DoxyDate}
+Program oblicza przybliżenie liczby PI za pomocą całki oznaczonej: \[ \pi = \int_{0}^{1} \frac{4}{1 + x^2} \, dx \] Wykorzystuje metodę prostokątów (punktu środkowego) oraz zrównoleglenie obliczeń przy pomocy biblioteki standardowej {\ttfamily \texorpdfstring{$<$}{<}thread\texorpdfstring{$>$}{>}} i wyrażeń lambda. 
+
+\label{main_8cpp_doc-func-members}
+\Hypertarget{main_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_a35dccdf2e3fa1dcf6d77891126fb08ca}\index{main.cpp@{main.cpp}!compute\_pi\_parallel@{compute\_pi\_parallel}}
+\index{compute\_pi\_parallel@{compute\_pi\_parallel}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{compute\_pi\_parallel()}{compute\_pi\_parallel()}}
+{\footnotesize\ttfamily \label{main_8cpp_a35dccdf2e3fa1dcf6d77891126fb08ca} 
+double compute\+\_\+pi\+\_\+parallel (\begin{DoxyParamCaption}\item[{unsigned long long}]{num\+\_\+intervals}{, }\item[{unsigned int}]{num\+\_\+threads}{}\end{DoxyParamCaption})}
+
+
+
+Oblicza przybliżoną wartość liczby PI równolegle na zadanej liczbie wątków. 
+
+Dzieli przedział \+[0, 1] na {\ttfamily num\+\_\+intervals} podprzedziałów, równomiernie rozkłada ewentualną resztę z dzielenia pomiędzy {\ttfamily num\+\_\+threads} wątków roboczych przy użyciu wyrażenia lambda oraz zabezpiecza tworzenie wątków przed wyjątkami.
+
+
+\begin{DoxyParams}{Parameters}
+{\em num\+\_\+intervals} & Liczba podprzedziałów całkowania. \\
+\hline
+{\em num\+\_\+threads} & Liczba wątków roboczych. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+double Przybliżona wartość liczby PI. 
+\end{DoxyReturn}
+\Hypertarget{main_8cpp_afdb09c8502c78576f94f8816513e038d}\index{main.cpp@{main.cpp}!integrand@{integrand}}
+\index{integrand@{integrand}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{integrand()}{integrand()}}
+{\footnotesize\ttfamily \label{main_8cpp_afdb09c8502c78576f94f8816513e038d} 
+double integrand (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Funkcja podcałkowa f(x) = 4 / (1 + x\texorpdfstring{$^\wedge$}{\string^}2). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Punkt z przedziału całkowania \+[0, 1]. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+double Wartość funkcji w punkcie x. 
+\end{DoxyReturn}
+\Hypertarget{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\+[$\,$]}\end{DoxyParamCaption})}
+
+
+
+Główna funkcja programu. 
+
+Obsługuje parametry przekazane z wiersza poleceń ({\ttfamily \texorpdfstring{$<$}{<}podzialy\texorpdfstring{$>$}{>} \texorpdfstring{$<$}{<}watki\texorpdfstring{$>$}{>}}) lub pobiera je interaktywnie ze standardowego wejścia, gdy nie podano argumentów. Mierzy i wyświetla czas obliczeń (zegar monotoniczny {\ttfamily steady\+\_\+clock}) oraz wyliczoną wartość PI.
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Liczba argumentów wywołania programu. \\
+\hline
+{\em argv} & Tablica ciągów znaków z argumentami wywołania. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int Status zakończenia programu (0 w przypadku powodzenia, 1 w przypadku błędu). 
+\end{DoxyReturn}
+\Hypertarget{main_8cpp_a27190e219eb223d78680dfccb1f8046c}\index{main.cpp@{main.cpp}!parse\_unsigned@{parse\_unsigned}}
+\index{parse\_unsigned@{parse\_unsigned}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{parse\_unsigned()}{parse\_unsigned()}}
+{\footnotesize\ttfamily \label{main_8cpp_a27190e219eb223d78680dfccb1f8046c} 
+template$<$typename T$>$ \\
+bool parse\+\_\+unsigned (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{text}{, }\item[{T \&}]{result}{}\end{DoxyParamCaption})}
+
+
+
+Bezpiecznie konwertuje ciąg znaków na liczbę całkowitą bez znaku. 
+
+Sprawdza, czy tekst nie jest pusty, nie zaczyna się od znaku minus, został w całości sparsowany oraz mieści się w zakresie typu docelowego {\ttfamily T}.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & Docelowy typ całkowity bez znaku (np. unsigned int, unsigned long long). \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em text} & Ciąg znaków do przekonwertowania. \\
+\hline
+{\em result} & Referencja na zmienną, do której zostanie zapisany wynik. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true Jeśli konwersja zakończyła się powodzeniem. 
+
+false W przypadku błędnego formatu lub przekroczenia zakresu typu. 
+\end{DoxyReturn}

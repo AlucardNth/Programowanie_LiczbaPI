@@ -1,0 +1,80 @@
+\doxysection{benchmark Namespace Reference}
+\hypertarget{namespacebenchmark}{}\label{namespacebenchmark}\index{benchmark@{benchmark}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacebenchmark_a35b3fec9aab3dd152febc968c652d20b}{parse\+\_\+output}} (str stdout\+\_\+text)
+\item 
+\doxymbox{\hyperlink{namespacebenchmark_a51af30a60f9f02777c6396b8247e356f}{main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{namespacebenchmark_a20938cbb28d164c6e3a09065fe4d0eb9}\label{namespacebenchmark_a20938cbb28d164c6e3a09065fe4d0eb9} 
+{\bfseries BASE\+\_\+\+DIR} = Path(\+\_\+\+\_\+file\+\_\+\_).resolve().parent
+\item 
+\Hypertarget{namespacebenchmark_aea45184e2e9a903dce6e10e857604e5f}\label{namespacebenchmark_aea45184e2e9a903dce6e10e857604e5f} 
+str {\bfseries EXE\+\_\+\+PATH} = BASE\+\_\+\+DIR /\+ r"{}x64\textbackslash{}\+Release\textbackslash{}\+Program.\+exe"{}
+\item 
+\Hypertarget{namespacebenchmark_a8bd1e19dd6a2094156b76dcdf0312207}\label{namespacebenchmark_a8bd1e19dd6a2094156b76dcdf0312207} 
+str {\bfseries CSV\+\_\+\+PATH} = BASE\+\_\+\+DIR /\+ "{}wyniki\+\_\+pi.\+csv"{}
+\item 
+\Hypertarget{namespacebenchmark_ad83c11ebe534b8912ddff49b2825ff30}\label{namespacebenchmark_ad83c11ebe534b8912ddff49b2825ff30} 
+str {\bfseries PLOT\+\_\+\+PATH} = BASE\+\_\+\+DIR /\+ "{}wykres\+\_\+wydajnosci.\+png"{}
+\item 
+\Hypertarget{namespacebenchmark_a4f0b5147d8fa42088a8906cf66716438}\label{namespacebenchmark_a4f0b5147d8fa42088a8906cf66716438} 
+list {\bfseries INTERVALS\+\_\+\+LIST} = \+[100\+\_\+000\+\_\+000, 1\+\_\+000\+\_\+000\+\_\+000, 3\+\_\+000\+\_\+000\+\_\+000]
+\item 
+\Hypertarget{namespacebenchmark_a167c5c2b40725de4a60aa1a16822d5c1}\label{namespacebenchmark_a167c5c2b40725de4a60aa1a16822d5c1} 
+{\bfseries THREADS\+\_\+\+RANGE} = range(1, 51)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}@file benchmark.py
+@brief Automatyczne testowanie wydajności programu obliczającego PI.
+@version 1.0
+@date 2026
+
+@details Skrypt uruchamia program C++ dla różnych liczb podziałów
+i wątków. Zapisuje wyniki do pliku CSV oraz generuje wykres
+zależności czasu obliczeń od liczby wątków.
+\end{DoxyVerb}
+ 
+
+\label{namespacebenchmark_doc-func-members}
+\Hypertarget{namespacebenchmark_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacebenchmark_a51af30a60f9f02777c6396b8247e356f}\index{benchmark@{benchmark}!main@{main}}
+\index{main@{main}!benchmark@{benchmark}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespacebenchmark_a51af30a60f9f02777c6396b8247e356f} 
+main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Uruchamia testy wydajności i generuje wykres.
+
+@details Sprawdza, czy plik wykonywalny istnieje, a następnie
+uruchamia go dla każdej kombinacji liczby podziałów i wątków.
+Zapisuje wyniki do pliku CSV i tworzy wykres w formacie PNG.
+
+@return None
+@throws FileNotFoundError Gdy nie znaleziono pliku wykonywalnego.
+@throws subprocess.CalledProcessError Gdy program C++ zakończy się błędem.
+@throws ValueError Gdy nie uda się odczytać wyników programu C++.
+\end{DoxyVerb}
+ \Hypertarget{namespacebenchmark_a35b3fec9aab3dd152febc968c652d20b}\index{benchmark@{benchmark}!parse\_output@{parse\_output}}
+\index{parse\_output@{parse\_output}!benchmark@{benchmark}}
+\doxysubsubsection{\texorpdfstring{parse\_output()}{parse\_output()}}
+{\footnotesize\ttfamily \label{namespacebenchmark_a35b3fec9aab3dd152febc968c652d20b} 
+parse\+\_\+output (\begin{DoxyParamCaption}\item[{str}]{stdout\+\_\+text}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}@brief Odczytuje wyniki programu C++.
+
+@details Wyszukuje w standardowym wyjściu programu
+przybliżoną wartość liczby PI oraz czas obliczeń.
+
+@param stdout_text Tekst ze standardowego wyjścia programu.
+@return Krotka zawierająca wartość PI i czas obliczeń w sekundach.
+@throws ValueError Gdy nie uda się odczytać wyników.
+\end{DoxyVerb}
+ 
